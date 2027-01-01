@@ -1,4 +1,4 @@
-name: SSH Debug Runner (Upterm + Byobu)
+name: SSH Ubuntu Runner
 
 on:
   workflow_dispatch:
@@ -6,21 +6,10 @@ on:
 jobs:
   ssh:
     runs-on: ubuntu-latest
-    timeout-minutes: 360
-
     steps:
-      - name: Install Byobu
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y byobu
-
-      - name: Start SSH session
-        uses: owenthereal/action-upterm@v1
+      - name: Start SSH Session
+        uses: owenthereal/action-upterm@v2
         with:
-          command: |
-            byobu new-session -d -s debug
-            echo "SSH session ready."
-            echo "Run: byobu attach -t debug"
-            while true; do
-              sleep 60
-            done
+          limit-access-to-actor: false
+          wait-timeout-minutes: 30
+          
